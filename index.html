@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CosmicTerm</title>
+<style>
+body{
+    background:#000;
+    color:#00ff88;
+    font-family:monospace;
+    margin:0;
+}
+#terminal{
+    padding:10px;
+    height:90vh;
+    overflow-y:auto;
+    white-space:pre-wrap;
+}
+#input{
+    width:100%;
+    background:#111;
+    color:#00ff88;
+    border:none;
+    padding:10px;
+    font-family:monospace;
+    outline:none;
+}
+</style>
+</head>
+<body>
+
+<div id="terminal">
+CosmicTerm v1.0
+Digite help para ver os comandos.
+</div>
+
+<input id="input" autocomplete="off" autofocus>
+
+<script>
+const terminal = document.getElementById("terminal");
+const input = document.getElementById("input");
+
+let customCommands = {};
+
+function print(text){
+    terminal.innerHTML += "\n" + text;
+    terminal.scrollTop = terminal.scrollHeight;
+}
+
+input.addEventListener("keydown", e=>{
+    if(e.key !== "Enter") return;
+
+    const cmd = input.value.trim();
+    print("> " + cmd);
+
+    if(customCommands[cmd]){
+        print(customCommands[cmd]);
+    }
+
+    else if(cmd === "help"){
+        print(`
+Comandos Cosmic:
+/login
+/register
+/logout
+/account
+/profile
+/cloud
+/store
+/coins
+/status
+/cosmiccat
+/dd
+
+Terminal:
+help
+clear
+pkg install
+pkg update
+pkg upgrade
+`);
+    }
+
+    else if(cmd === "clear"){
+        terminal.innerHTML = "CosmicTerm v1.0";
+    }
+
+    else if(cmd.startsWith("pkg install")){
+        const pacote = cmd.replace("pkg install","").trim();
+        print("Buscando pacote...");
+        print("Instalando " + pacote + "...");
+        print("[✓] Instalação concluída.");
+    }
+
+    else if(cmd === "pkg update"){
+        print("Verificando atualizações...");
+        print("[✓] Sistema atualizado.");
+    }
+
+    else if(cmd === "pkg upgrade"){
+        print("Atualizando componentes...");
+        print("[✓] Upgrade concluído.");
+    }
+
+    else if(cmd === "/status"){
+        print("Cosmic Network: Online");
+    }
+
+    else if(cmd === "/coins"){
+        print("Saldo: 1500 Cosmic Coins");
+    }
+
+    else if(cmd === "/cosmiccat"){
+        print(`
+ /\\_/\\\\
+( o.o )
+ > ^ <
+        `);
+    }
+
+    else if(cmd.startsWith("/dd ")){
+        const data = cmd.substring(4);
+
+        if(data.includes(":: texto:")){
+            const partes = data.split(":: texto:");
+            const nome = partes[0].trim();
+            const texto = partes[1].trim();
+
+            customCommands[nome] = texto;
+
+            print("[✓] Comando criado: " + nome);
+        }
+    }
+
+    else{
+        print("Comando não encontrado.");
+    }
+
+    input.value="";
+});
+</script>
+
+</body>
+</html>
